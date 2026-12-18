@@ -1,6 +1,6 @@
 {
   "name": "dsh-toast-notifier",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "权限请求与任务完成的系统级置顶浮窗提醒（QQ 消息弹窗风格）",
   "type": "module",
   "main": "lib/index.js",

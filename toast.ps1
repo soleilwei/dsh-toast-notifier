@@ -337,11 +337,25 @@ $dragHandle.Child = $hint
 $topRow.Children.Add($dragHandle) | Out-Null
 
 $closeBox = New-Object System.Windows.Controls.Border
-$closeBox.Width               = 24
-$closeBox.Height              = 24
+$closeBox.Width               = 30
+$closeBox.Height              = 30
+$closeBox.CornerRadius        = New-Object System.Windows.CornerRadius(6)
+$closeBox.Background          = New-Brush '#F3F4F6'
+$closeBox.BorderBrush         = New-Brush '#D1D5DB'
+$closeBox.BorderThickness     = New-Object System.Windows.Thickness(1)
 $closeBox.Cursor              = [System.Windows.Input.Cursors]::Hand
 $closeBox.HorizontalAlignment = [System.Windows.HorizontalAlignment]::Right
 $closeBox.VerticalAlignment   = [System.Windows.VerticalAlignment]::Center
+$closeBox.Add_MouseEnter({
+    $closeBox.Background  = New-Brush '#FEE2E2'
+    $closeBox.BorderBrush = New-Brush '#FCA5A5'
+    $closeText.Foreground = New-Brush '#DC2626'
+})
+$closeBox.Add_MouseLeave({
+    $closeBox.Background  = New-Brush '#F3F4F6'
+    $closeBox.BorderBrush = New-Brush '#D1D5DB'
+    $closeText.Foreground = New-Brush '#6B7280'
+})
 $closeBox.Add_MouseLeftButtonUp({
     param($sender, $e)
     $e.Handled = $true
@@ -349,8 +363,9 @@ $closeBox.Add_MouseLeftButtonUp({
 })
 $closeText = New-Object System.Windows.Controls.TextBlock
 $closeText.Text                = $closeX
-$closeText.FontSize            = 15
-$closeText.Foreground          = New-Brush '#9CA3AF'
+$closeText.FontSize            = 19
+$closeText.FontWeight          = [System.Windows.FontWeights]::Bold
+$closeText.Foreground          = New-Brush '#6B7280'
 $closeText.HorizontalAlignment = [System.Windows.HorizontalAlignment]::Center
 $closeText.VerticalAlignment   = [System.Windows.VerticalAlignment]::Center
 $closeBox.Child = $closeText
