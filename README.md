@@ -4,7 +4,7 @@
 
 一个独立于 DSH 主窗口的原生浮动通知窗，类似 QQ 消息弹窗：始终置顶、跨屏显示、可拖动、位置记忆。它用 Windows PowerShell + WPF 创建真正的原生窗口，因此能盖在所有应用窗口之上，不受 DSH 对话窗口边界裁剪。
 
-> 仓库地址：<https://github.com/WeiXin127/dsh-toast-notifier> · 仅支持 Windows
+> 仓库地址：<https://github.com/soleilwei/dsh-toast-notifier> · 仅支持 Windows
 
 ## 功能
 
@@ -178,7 +178,7 @@ ctx.on('user-questions/request', (req, next) => settleThenClose(showToast('quest
 
 ```powershell
 mkdir C:\dsh-plugins -Force
-git clone https://github.com/WeiXin127/dsh-toast-notifier.git C:\dsh-plugins\dsh-toast-notifier
+git clone https://github.com/soleilwei/dsh-toast-notifier.git C:\dsh-plugins\dsh-toast-notifier
 ```
 
 ### 方式二：直接下载 ZIP
@@ -186,7 +186,7 @@ git clone https://github.com/WeiXin127/dsh-toast-notifier.git C:\dsh-plugins\dsh
 在仓库页点 **Code → Download ZIP**，或直接下载：
 
 ```
-https://github.com/WeiXin127/dsh-toast-notifier/archive/refs/heads/main.zip
+https://github.com/soleilwei/dsh-toast-notifier/archive/refs/heads/main.zip
 ```
 
 解压到例如 `C:\dsh-plugins\`，得到的目录里应该**直接**能看到 `package.json`、`toast.ps1`、`lib\` 等文件（如果多套了一层 `dsh-toast-notifier-main\`，请把里层目录内容整体上移，或直接把路径指向里层目录）。

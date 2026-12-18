@@ -8,11 +8,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/WeiXin127/dsh-toast-notifier.git"
+    "url": "git+https://github.com/soleilwei/dsh-toast-notifier.git"
   },
-  "homepage": "https://github.com/WeiXin127/dsh-toast-notifier#readme",
+  "homepage": "https://github.com/soleilwei/dsh-toast-notifier#readme",
   "bugs": {
-    "url": "https://github.com/WeiXin127/dsh-toast-notifier/issues"
+    "url": "https://github.com/soleilwei/dsh-toast-notifier/issues"
   },
   "keywords": [
     "deepseek",
