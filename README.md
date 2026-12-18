@@ -217,7 +217,7 @@ https://github.com/soleilwei/dsh-toast-notifier/archive/refs/heads/main.zip
 
 ### 之后
 
-1. `bundles` 里 `"dsh-toast-notifier"` 必须放在 `"@deepseek-ai/dsh-web-app"` **之前**（见「实现要点」第 5 条）。
+1. 建议把 `bundles` 里的 `"dsh-toast-notifier"` 放在 `"@deepseek-ai/dsh-web-app"` **之前**；新版用 `ctx.on(..., { prepend: true })` 注册审批/提问监听，顺序不再致命（见「实现要点」第 5 条）。
 2. 在 profile 目录运行 `pnpm install`（若报「minimumReleaseAge」策略拦截，可加 `--config.minimumReleaseAge=0` 放行）。
 3. 重启 Harness。
 
@@ -238,7 +238,7 @@ https://github.com/soleilwei/dsh-toast-notifier/archive/refs/heads/main.zip
 2. **关闭按钮用 `Border` + `MouseLeftButtonUp`，而不是 `Button` + `Click`**：`Button` 的 `Click` 与 `PreviewMouseLeftButtonDown` 的 `$e.Handled = $true` 会互相干扰，导致「关不掉」或「窗口不显示」的诡异问题。
 3. **用 `ShowDialog()` 而非 `Application.Run()`**：前者在本环境实测能正常阻塞显示，后者会立即返回。
 4. **脚本里不用中文/特殊字符字面量**，改用 `[char]0xXXXX` 码点（`⠿`=0x283F、`拖动`=0x62D6/0x52A8、`×`=0x00D7），避免 PowerShell 5.1 的编码（无 BOM 被当 ANSI）导致乱码。
-5. **bundle 顺序**：必须放在 `dsh-web-app` 之前，否则 waterfall 监听器会排在官方审批流之后，收不到 `approval/request` / `user-questions/request`。
+5. **审批/提问监听必须用 `prepend: true` 注册**：`approval/request`、`user-questions/request` 是 waterfall 事件，官方审批 UI 处理完不会调用 `next()`。插件一旦被重新加载（改文件热重载、插件管理器重写 profile 的顺序都会），监听器会排到官方监听之后，结果只剩 emit 的「任务完成」弹窗、审批弹窗全没了。现在用 `ctx.on(name, listener, { prepend: true })` 把监听器固定在 waterfall 最前；bundle 顺序放在 `dsh-web-app` 之前只作为双保险。
 6. **仅 Windows**：依赖 `powershell.exe`（Windows PowerShell 5.1）+ WPF（.NET Framework），不跨平台。
 7. **点击唤回用两级方案**：先 `EnumWindows` 找进程名为 `DeepSeek Harness` 的最大可见窗口，`ShowWindow(SW_RESTORE)` 还原最小化 + `SetForegroundWindow` 置顶；若枚举不到（窗口隐藏/进程名不同），退化为 `WScript.Shell.AppActivate(pid)` 再试一次。点击本身来自用户输入，所以本进程此时有前台权限，`SetForegroundWindow` 才不会被系统拦下。
 8. **自动关闭用「标记文件 + 轮询」，不要杀进程**：直接 `Stop-Process` 会跳过 `Closed` 事件，位置记忆丢失、临时文件残留。改为宿主写 `close-*.flag`、脚本 300ms 轮询后 `Close()`，位置照常保存、文件照常清理。
